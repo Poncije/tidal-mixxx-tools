@@ -6,6 +6,7 @@
 !AGENTS.md
 !PLAYLIST-WORKFLOW.md
 !DEPENDENCIES.md
+!POPULAR-MUSIC-HISTORY.md
 !requirements.txt
 
 !/.codex/
@@ -13,6 +14,8 @@
 !/.codex/agents/
 /.codex/agents/*
 !/.codex/agents/tidal-mixxx.toml
+!/.codex/agents/popular-music-history.toml
+!/.codex/agents/git-sync.toml
 
 !/dj-request-bridge/
 /dj-request-bridge/*

@@ -12,6 +12,7 @@ This repository is for **tooling and documentation**. It is not a backup or dist
 - `AGENTS.md` — instructions and safety boundaries for Codex working in this folder.
 - `PLAYLIST-WORKFLOW.md` — plain-language steps for creating playlists and syncing them with Mixxx crates.
 - `DEPENDENCIES.md` — Python packages, external tools, account setup, and fresh-install notes.
+- `POPULAR-MUSIC-HISTORY.md` — decade-by-decade popular music overview for historical context and playlist research.
 
 ## Requirements
 
