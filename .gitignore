@@ -1,0 +1,56 @@
+# This repository tracks reviewed tools and documentation only. Keep the
+# personal music library, local outputs, and request data out of Git by default.
+*
+!.gitignore
+!README.md
+!AGENTS.md
+
+!/dj-request-bridge/
+/dj-request-bridge/*
+!/dj-request-bridge/README.md
+!/dj-request-bridge/request-desk.py
+!/dj-request-bridge/requests.py
+
+!/mixxx-crates/
+/mixxx-crates/*
+!/mixxx-crates/create-crates.py
+
+!/pncj-*/
+/pncj-*/*
+!/pncj-*/*.py
+!/pncj-*/README.md
+
+# Never track downloaded audio, artwork, or local Mixxx databases/backups.
+*.flac
+*.mp3
+*.m4a
+*.ogg
+*.opus
+*.wav
+*.aiff
+*.aif
+*.jpg
+*.jpeg
+*.png
+*.sqlite
+*.sqlite3
+*.db
+
+# Credentials, local caches, and generated/private request data.
+.env
+.env.*
+!.env.example
+**/__pycache__/
+**/*.py[cod]
+/requests/
+**/requests.json
+**/pending-promotions.json
+**/*report*.json
+**/search-results.json
+**/selected-tracks.json
+**/audio-validation.json
+**/tidal-urls.txt
+**/*.m3u
+**/*.m3u8
+**/.DS_Store
+**/._*
