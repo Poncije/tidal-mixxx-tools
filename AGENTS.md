@@ -5,6 +5,7 @@ This folder contains a local Tidal music archive and scripts that connect it to 
 ## Start here
 
 - Read `dj-request-bridge/README.md` before using its request workflow.
+- Read `DEPENDENCIES.md` before installing, migrating, or troubleshooting this project on a new computer.
 - Read the relevant script before suggesting or running a command that changes files or the Mixxx database.
 - The live request entry point is `dj-request-bridge/request-desk.py`; its CLI and sync logic are in `dj-request-bridge/requests.py`.
 - `mixxx-crates/create-crates.py` imports playlist tracks from `pncj-*` folders and updates the Mixxx database.
