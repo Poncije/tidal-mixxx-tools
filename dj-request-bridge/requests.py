@@ -11,6 +11,7 @@ import shutil
 import sqlite3
 import subprocess
 import sys
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -447,6 +448,31 @@ def command_add(args):
     print('Searching Tidal for the best available recording.')
 
 
+def command_new_playlist(args):
+    """Create an empty pncj playlist in the layout used by command_sync."""
+    raw_name = unicodedata.normalize('NFKD', args.name.strip()).encode('ascii', 'ignore').decode('ascii').casefold()
+    slug = re.sub(r'[^a-z0-9]+', '-', raw_name).strip('-')
+    if not slug:
+        raise SystemExit('Enter a playlist name containing letters or numbers.')
+    crate_name = slug if slug.startswith('pncj-') else f'pncj-{slug}'
+    if not re.fullmatch(r'pncj-[a-z0-9]+(?:-[a-z0-9]+)*', crate_name):
+        raise SystemExit('Playlist names must use letters, numbers, and hyphens.')
+    folder = TIDAL_ROOT / crate_name
+    playlist = folder / f'{crate_name}.m3u8'
+    if folder.exists():
+        raise SystemExit(f'Playlist folder already exists; leaving it unchanged: {folder}')
+    folder.mkdir()
+    try:
+        with playlist.open('x', encoding='utf-8') as output:
+            output.write('#EXTM3U\n')
+    except BaseException:
+        folder.rmdir()
+        raise
+    print(f'Created playlist folder: {folder}')
+    print(f'Created playlist file: {playlist}')
+    print(f'Run `python3 requests.py sync` to create/update the Mixxx crate "{crate_name}".')
+
+
 def command_list(_args):
     items = load_queue()
     if not items:
@@ -637,6 +663,9 @@ def main():
     imp.add_argument('id', type=int)
     imp.add_argument('audio', help='Path to a file you are authorized to use in Mixxx')
     imp.set_defaults(func=command_import)
+    new_playlist = subparsers.add_parser('new-playlist', help='Create an empty pncj playlist folder and M3U8 file')
+    new_playlist.add_argument('name', help='Playlist name, with or without the pncj- prefix')
+    new_playlist.set_defaults(func=command_new_playlist)
     sync = subparsers.add_parser('sync', help='Sync Tidal playlists into Mixxx crates and make playlist paths portable')
     sync.set_defaults(func=command_sync)
     args = parser.parse_args()

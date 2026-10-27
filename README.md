@@ -10,6 +10,7 @@ This repository is for **tooling and documentation**. It is not a backup or dist
 - `mixxx-crates/` — script for importing tracks from local `pncj-*` playlists into Mixxx crates.
 - `pncj-*/` — playlist-building, track-finding, and validation scripts for selected local sets. Personal playlist data and generated outputs are not tracked.
 - `AGENTS.md` — instructions and safety boundaries for Codex working in this folder.
+- `PLAYLIST-WORKFLOW.md` — plain-language steps for creating playlists and syncing them with Mixxx crates.
 
 ## Requirements
 

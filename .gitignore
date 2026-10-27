@@ -4,6 +4,13 @@
 !.gitignore
 !README.md
 !AGENTS.md
+!PLAYLIST-WORKFLOW.md
+
+!/.codex/
+/.codex/*
+!/.codex/agents/
+/.codex/agents/*
+!/.codex/agents/tidal-mixxx.toml
 
 !/dj-request-bridge/
 /dj-request-bridge/*
