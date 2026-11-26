@@ -220,3 +220,44 @@ The user-provided YouTube search link points to MsMojo's video [“Top 30 Songs 
 The video description independently names a subset of entries, while the matching Dailymotion transcript provides the numbered sequence and commentary. Use the list as a discovery source for familiar, cross-era party records; evaluate local playlist fit and evidence of real club play separately.
 
 **Sources:** [MsMojo's official YouTube video](https://www.youtube.com/watch?v=vg-U5zcvGEg); [matching transcript page](https://www.dailymotion.com/video/xa5s0kc).
+
+## MsMojo: “Top 30 Best Dance Songs of the '90s” and `pncj-msmojo-90s` (26 November 2026)
+
+The user-provided video is MsMojo's editorial countdown [“Top 30 Best Dance Songs of the '90s”](https://www.youtube.com/watch?v=bYg7102Rwn4), published 10 May 2026. It is a pop-culture discovery list, not a sales chart, club survey, or objective measure of dance-floor success. Its framing spans Eurodance, hip-hop party records, R&B, dance-pop, Latin pop, and boy-band pop. Use it to build a broad 1990s party set, then judge local audience fit by listening.
+
+**Full ranking, #30 to #1:**
+
+- **30.** Marky Mark and the Funky Bunch — “Good Vibrations”
+- **29.** Britney Spears — “…Baby One More Time”
+- **28.** Blackstreet feat. Dr. Dre & Queen Pen — “No Diggity”
+- **27.** Eiffel 65 — “Blue (Da Ba Dee)”
+- **26.** Aqua — “Barbie Girl”
+- **25.** Kris Kross — “Jump”
+- **24.** Bell Biv DeVoe — “Poison”
+- **23.** Snap! — “Rhythm Is a Dancer”
+- **22.** Cher — “Believe”
+- **21.** MC Hammer — “U Can't Touch This”
+- **20.** Vengaboys — “Boom, Boom, Boom, Boom!!”
+- **19.** Will Smith — “Gettin' Jiggy wit It”
+- **18.** Darude — “Sandstorm”
+- **17.** Vanilla Ice — “Ice Ice Baby”
+- **16.** TLC — “No Scrubs”
+- **15.** La Bouche — “Be My Lover”
+- **14.** Madonna — “Vogue”
+- **13.** Culture Beat — “Mr. Vain”
+- **12.** 2 Unlimited — “No Limit”
+- **11.** Sir Mix-a-Lot — “Baby Got Back”
+- **10.** Montell Jordan — “This Is How We Do It”
+- **9.** Los del Río — “Macarena (Bayside Boys Mix)”
+- **8.** Ricky Martin — “Livin' la Vida Loca”
+- **7.** Deee-Lite — “Groove Is in the Heart”
+- **6.** House of Pain — “Jump Around”
+- **5.** Corona — “The Rhythm of the Night”
+- **4.** C+C Music Factory — “Gonna Make You Sweat (Everybody Dance Now)”
+- **3.** Backstreet Boys — “Everybody (Backstreet's Back)”
+- **2.** Spice Girls — “Wannabe”
+- **1.** Haddaway — “What Is Love”
+
+The playlist was created as `pncj-msmojo-90s` in the same descending order as the video. Eleven tracks were reused from the Tidal library; nineteen new FLACs were selected through Tidal and added via the project's request/import workflow. Tidal supplied the exact Bayside Boys Remix of “Macarena” from the existing library. The Mixxx crate and playlist were verified at 30 tracks, with all 30 paths resolving. The Tidal search result selected for Eiffel 65's “Blue (Da Ba Dee)” carries the version label “Gabry Ponte Ice Pop Radio” while its file tags omit a version subtitle; audition it to confirm the edition suits the playlist.
+
+**Sources:** [MsMojo video](https://www.youtube.com/watch?v=bYg7102Rwn4); [publisher's complete ranked article](https://www.watchmojo.com/en-gb/articles/top-30-best-dance-songs-of-the-90-s); [Tidal track details for Eiffel 65's original album-length recording](https://www.tidal.com/track/539111445) (the selected result's version label should be checked by listening).
