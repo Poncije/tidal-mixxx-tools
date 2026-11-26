@@ -181,3 +181,42 @@ Tidal search surfaced alternate editions for several songs; the selected version
 The Cross Movement recommendation was also tested in Tidal: “Off the Hook” feat. The Ambassador, from *House of Representatives* (Tidal track ID 156588922), was available, downloaded as FLAC, and added to the playlist. After this addition, the playlist and Mixxx crate were verified at 33 tracks, and all playlist paths resolved to existing files. This track is a head-nodding, jazzy East Coast hip-hop bridge; it adds rap character alongside the Mary Mary R&B core rather than imitating that sound.
 
 No other Cross Movement recommendations (“House of Representatives,” “Cypha the Next Day,” “Spare Rituals,” “Human Superstars,” “Playa Hater #1,” “Maze of Madness”) have been added; they remain audition candidates only. Future additions should follow the user's explicit instruction to use audio from the Tidal library or acquire requested tracks through the project's authorized Tidal workflow, never substitute from `/home/poncije/Music/#PNCJ`.
+
+## MsMojo: “Top 30 Songs That Get Everyone on the Dance Floor” (2026)
+
+The user-provided YouTube search link points to MsMojo's video [“Top 30 Songs That Get Everyone on the Dance Floor”](https://www.youtube.com/watch?v=vg-U5zcvGEg), published 17 April 2026. Its ranking is MsMojo's editorial selection, not a chart or an objective measure of actual DJ play. The complete ranked list, transcribed from the matching video transcript, is:
+
+- **30.** Stardust — “Music Sounds Better with You”
+- **29.** Justin Timberlake — “SexyBack”
+- **28.** Rihanna — “Don't Stop the Music”
+- **27.** P!nk — “Get the Party Started”
+- **26.** Cupid — “Cupid Shuffle”
+- **25.** Kesha — “Blow”
+- **24.** Missy Elliott — “Get Ur Freak On”
+- **23.** House of Pain — “Jump Around”
+- **22.** Destiny's Child — “Bootylicious”
+- **21.** Daft Punk — “Around the World”
+- **20.** Flo Rida feat. David Guetta — “Club Can't Handle Me”
+- **19.** Los del Río — “Macarena” (Bayside Boys Remix)
+- **18.** Whitney Houston — “I Wanna Dance with Somebody (Who Loves Me)”
+- **17.** Taylor Swift — “Shake It Off”
+- **16.** Donna Summer — “Last Dance”
+- **15.** Gloria Gaynor — “I Will Survive”
+- **14.** Village People — “Y.M.C.A.”
+- **13.** Shakira feat. Wyclef Jean — “Hips Don't Lie”
+- **12.** The Black Eyed Peas — “Let's Get It Started”
+- **11.** Britney Spears — “Toxic”
+- **10.** Prince — “1999”
+- **9.** Kenny Loggins — “Footloose”
+- **8.** Mark Ronson feat. Bruno Mars — “Uptown Funk”
+- **7.** Lady Gaga — “Just Dance”
+- **6.** OutKast — “Hey Ya!”
+- **5.** Beyoncé feat. Jay-Z — “Crazy in Love”
+- **4.** KC and the Sunshine Band — “Get Down Tonight”
+- **3.** ABBA — “Dancing Queen”
+- **2.** Bee Gees — “Stayin' Alive”
+- **1.** Michael Jackson — “Beat It”
+
+The video description independently names a subset of entries, while the matching Dailymotion transcript provides the numbered sequence and commentary. Use the list as a discovery source for familiar, cross-era party records; evaluate local playlist fit and evidence of real club play separately.
+
+**Sources:** [MsMojo's official YouTube video](https://www.youtube.com/watch?v=vg-U5zcvGEg); [matching transcript page](https://www.dailymotion.com/video/xa5s0kc).

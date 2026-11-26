@@ -4,9 +4,13 @@
 !.gitignore
 !README.md
 !AGENTS.md
+!/docs/
+/docs/*
+!/docs/PROJECT_STATUS.md
 !PLAYLIST-WORKFLOW.md
 !DEPENDENCIES.md
 !POPULAR-MUSIC-HISTORY.md
+!CROATIAN-MUSIC-MARKET.md
 !requirements.txt
 
 !/.codex/
@@ -16,6 +20,7 @@
 !/.codex/agents/tidal-mixxx.toml
 !/.codex/agents/popular-music-history.toml
 !/.codex/agents/git-sync.toml
+!/.codex/agents/croatian-music-market.toml
 
 !/dj-request-bridge/
 /dj-request-bridge/*
