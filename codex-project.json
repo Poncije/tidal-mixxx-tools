@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "name": "Tidal-Mixxx",
+  "purpose": "Local DJ workflow for Tidal-derived audio, playlist research, request intake, and Mixxx crate synchronization.",
+  "repository_policy": {
+    "tracks": ["scripts", "project instructions", "research notes", "setup documentation"],
+    "excludes": ["audio files", "M3U/M3U8 playlists", "Mixxx databases and backups", "Tidal credentials", "request history", "generated reports"]
+  },
+  "layout": {
+    "request_workflow": "dj-request-bridge/",
+    "playlist_research_tools": "pncj-*/",
+    "deprecated_importer": "mixxx-crates/create-crates.py",
+    "project_instructions": "AGENTS.md",
+    "setup_guide": "DEPENDENCIES.md",
+    "playlist_guide": "PLAYLIST-WORKFLOW.md",
+    "music_history": "POPULAR-MUSIC-HISTORY.md",
+    "croatian_market_research": "CROATIAN-MUSIC-MARKET.md",
+    "shared_path_configuration": "project_config.py"
+  },
+  "runtime": {
+    "python": ">=3.9",
+    "python_dependencies": "requirements.txt",
+    "external_tools": ["Mixxx", "tdl"],
+    "optional_tools": ["FFmpeg for audio validation", "yt-dlp for external playlist metadata"]
+  },
+  "configuration": {
+    "PNCJ_TIDAL_ROOT": {"default": "~/Music/Tidal", "purpose": "Local audio library, playlists, and request archive"},
+    "MIXXX_DB_PATH": {"default": "~/.mixxx/mixxxdb.sqlite on Linux", "purpose": "Mixxx SQLite database; set the actual path on other operating systems"},
+    "tdl_authentication": "Run `tdl login` locally; credentials are not portable project files and must not be copied or committed."
+  },
+  "entry_points": {
+    "request_desk": "python3 dj-request-bridge/request-desk.py",
+    "request_cli": "python3 dj-request-bridge/requests.py",
+    "sync_playlists_and_crates": "python3 dj-request-bridge/requests.py sync"
+  },
+  "install_steps": [
+    "Clone this repository on the target computer.",
+    "Read AGENTS.md and DEPENDENCIES.md.",
+    "Install Python, Mixxx, project requirements, and tdl if needed.",
+    "Transfer or mount the user's audio library and playlist folders separately from Git.",
+    "Set PNCJ_TIDAL_ROOT and MIXXX_DB_PATH when platform defaults do not apply.",
+    "Launch Mixxx once and authenticate tdl with `tdl login` on the target computer."
+  ],
+  "operational_safety": [
+    "Playlist sync modifies the Mixxx database and all discovered pncj-* playlists/crates; review AGENTS.md before running it.",
+    "The sync workflow can promote staged request audio into the permanent library.",
+    "Keep database backup behavior enabled.",
+    "mixxx-crates/create-crates.py is deprecated; use the request bridge sync command.",
+    "Never add credentials, local databases, audio, private playlists, or request data to Git."
+  ]
+}

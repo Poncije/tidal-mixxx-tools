@@ -1,14 +1,19 @@
 import concurrent.futures
+import sys
 import json
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
 import csv
-base = Path(__file__).parent
+base = Path(__file__).resolve().parent
+project_root = base.parent
+if str(project_root) not in sys.path:
+  sys.path.insert(0, str(project_root))
+from project_config import tdl_token_file
+
 songs = [(r['Artist'].split(' feat.')[0], r['Title']) for r in csv.DictReader((base / 'mtv-viva-groove-shortlist.csv').open())]
-base = Path(__file__).parent
-token = json.loads(Path('/home/poncije/.tdl/token.json').read_text())
+token = json.loads(tdl_token_file().read_text())
 
 def find(song):
   artist, title = song

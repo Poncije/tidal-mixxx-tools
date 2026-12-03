@@ -16,11 +16,11 @@ The matching Mixxx crate is named `pncj-signature-essentials`. The playlist file
 
 ## Create a playlist
 
-Open a terminal and go to the request bridge folder:
+Open a terminal in the project directory:
 
 ```sh
-cd /home/poncije/Music/Tidal/dj-request-bridge
-python3 requests.py new-playlist "Signature Essentials"
+cd <project-root>
+python3 dj-request-bridge/requests.py new-playlist "Signature Essentials"
 ```
 
 The command creates the `pncj-signature-essentials` folder and an empty `pncj-signature-essentials.m3u8` file. You can also pass the complete name, such as `pncj-signature-essentials`. The name is converted to lowercase words separated by hyphens.
@@ -32,7 +32,7 @@ The command refuses to overwrite an existing folder. Each playlist folder should
 Run:
 
 ```sh
-python3 requests.py sync
+python3 dj-request-bridge/requests.py sync
 ```
 
 Sync creates the matching crate in Mixxx if it does not exist yet. It also checks the other `pncj-*` playlists, updates their crates, rebuilds request archive playlists, and handles any request tracks assigned to permanent crates. Before changing the Mixxx database, it creates a timestamped database backup beside it.
@@ -43,8 +43,8 @@ If Mixxx is open, it may need to be restarted to show the new crate or refreshed
 
 You can add tracks from either side:
 
-- **In Mixxx:** add tracks to the matching `pncj-*` crate, then run `python3 requests.py sync`. Sync writes crate-only tracks into the M3U file.
-- **In the M3U file:** add one audio-file path per line, then run sync. Relative paths are resolved from the playlist folder. Sync adds available tracks to the matching Mixxx crate.
+- **In Mixxx:** add tracks to the matching `pncj-*` crate, then run `python3 dj-request-bridge/requests.py sync`. Sync writes crate-only tracks into the M3U file.
+- **In the M3U file:** add one audio-file path per line, then run `python3 dj-request-bridge/requests.py sync`. Relative paths are resolved from the playlist folder. Sync adds available tracks to the matching Mixxx crate.
 
 Sync combines additions from the M3U file and the Mixxx crate. It does not treat either one as a complete replacement for the other.
 
@@ -60,4 +60,4 @@ For the temporary `requests` crate, deleting an audio file from the `requests` f
 
 After sync, check its output for the crate name and track count. The M3U files remain in their playlist folders and use relative paths so the library can be moved to another computer, provided the Tidal folder structure stays together.
 
-The current scripts use fixed paths under `/home/poncije/Music/Tidal` and expect the Mixxx database at `/home/poncije/.mixxx/mixxxdb.sqlite`. Update those paths before using the scripts on a different computer.
+Run the commands from the repository root (or adjust the script path). The library defaults to `~/Music/Tidal`; set `PNCJ_TIDAL_ROOT` and `MIXXX_DB_PATH` for other locations. See [DEPENDENCIES.md](DEPENDENCIES.md) before migrating.

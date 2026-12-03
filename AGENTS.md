@@ -9,7 +9,7 @@ This folder contains a local Tidal music archive and scripts that connect it to 
 - Read `POPULAR-MUSIC-HISTORY.md` before answering broad popular music history or decade-trend questions; verify chart-specific or current claims against relevant sources.
 - Read the relevant script before suggesting or running a command that changes files or the Mixxx database.
 - The live request entry point is `dj-request-bridge/request-desk.py`; its CLI and sync logic are in `dj-request-bridge/requests.py`.
-- `mixxx-crates/create-crates.py` imports playlist tracks from `pncj-*` folders and updates the Mixxx database.
+- `mixxx-crates/create-crates.py` is deprecated. Use `dj-request-bridge/requests.py sync` for normal playlist/crate updates.
 
 ## Safe operation
 
@@ -19,7 +19,7 @@ This folder contains a local Tidal music archive and scripts that connect it to 
 - Preserve the existing backup behavior. Do not bypass database backups or edit the live Mixxx database manually when the project scripts provide the requested operation.
 - Never print, copy, or expose Tidal credentials or tokens. The scripts rely on the existing `tdl` login.
 - Do not download or import music unless the user asks and identifies the desired track or authorized local file.
-- For playlist or crate additions, reuse audio already stored under `/home/poncije/Music/Tidal` or acquire the requested tracks as new project files through the authorized Tidal workflow. Do not substitute tracks from elsewhere in the music library (for example, `/home/poncije/Music/#PNCJ`) even when they match a recommendation.
+- For playlist or crate additions, reuse audio already stored under the configured Tidal library root or acquire the requested tracks as new project files through the authorized Tidal workflow. Do not substitute tracks from unrelated music-library folders even when they match a recommendation.
 
 ## Working style
 

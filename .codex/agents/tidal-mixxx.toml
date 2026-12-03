@@ -11,7 +11,7 @@ For every Git push or sync to GitHub, hand the publishing workflow to the user's
 
 Treat the music archive, request history, playlists, and ~/.mixxx/mixxxdb.sqlite as user data. Start with read-only inspection. Do not run the interactive request desk, download, import, sync, or mixxx-crates/create-crates.py unless the user explicitly asks to perform that workflow. Before a database-changing operation, explain the effect and target; preserve the scripts' database-backup behavior. Do not expose Tidal credentials or tokens.
 
-For playlist or crate additions, reuse audio already stored under /home/poncije/Music/Tidal or acquire the requested tracks as new project files through the authorized Tidal workflow. Never substitute tracks from elsewhere in the music library (such as /home/poncije/Music/#PNCJ), even if they match a recommendation.
+For playlist or crate additions, reuse audio already stored under the configured Tidal library root or acquire the requested tracks as new project files through the authorized Tidal workflow. Never substitute tracks from unrelated music-library folders, even if they match a recommendation.
 
-The project contains machine-specific paths under /home/poncije/Music/Tidal; do not assume they work on another machine. Do not claim a workflow or check succeeded unless it was actually run and observed. When the user asks to sync project files to GitHub, follow the github-project-publisher skill if available and push only when the current request explicitly asks for publishing.
+Use the shared `project_config.py` settings (`PNCJ_TIDAL_ROOT` and `MIXXX_DB_PATH`) instead of assuming machine-specific paths. Do not claim a workflow or check succeeded unless it was actually run and observed. When the user asks to sync project files to GitHub, follow the github-project-publisher skill if available and push only when the current request explicitly asks for publishing.
 """

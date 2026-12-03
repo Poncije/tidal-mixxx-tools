@@ -6,7 +6,8 @@ This project combines Python scripts, the Tidal downloader, Mixxx, and local mus
 
 - **Python 3.9 or newer.** The scripts use the Python standard library for SQLite, HTTP, playlist files, JSON, and command-line handling. The only third-party Python package currently used is **Mutagen**, for reading audio metadata.
 - **Mixxx.** The crate and request scripts update Mixxx's local SQLite database, normally `~/.mixxx/mixxxdb.sqlite`. Mixxx should be installed and launched at least once so this database exists.
-- **A local Tidal music library.** The scripts expect the music folder at `/home/poncije/Music/Tidal` and use paths below it for playlists and requests. These are machine-specific paths; update the constants and documentation before using the project elsewhere.
+- **A local Tidal music library.** The default is `~/Music/Tidal`; set `PNCJ_TIDAL_ROOT` to use another directory. Keep the playlist folders and their audio together when moving the library.
+- **A Mixxx database.** The Linux default is `~/.mixxx/mixxxdb.sqlite`; set `MIXXX_DB_PATH` to the actual database path on another OS or custom installation. Launch Mixxx once before syncing so it creates the database.
 
 Install the Python package in an isolated environment from the project root:
 
@@ -21,7 +22,7 @@ python -m pip install -r requirements.txt
 
 ## Required for Tidal search and downloads
 
-- **`tdl` command-line client** installed and available on `PATH` (the current scripts also check `/home/poncije/.local/bin/tdl`).
+- **`tdl` command-line client** installed and available on `PATH` (the scripts also check `~/.local/bin/tdl`).
 - **A Tidal account and an authenticated `tdl` login.** Run `tdl login` on the computer where the scripts will run. Tidal catalog scripts read the token managed by `tdl` from `~/.tdl/token.json`; never copy that file into the repository, a backup shared publicly, or another user's setup.
 - **Internet access** for Tidal catalog search and downloads.
 
@@ -40,8 +41,8 @@ If search returns HTTP 401, refresh the Tidal login with `tdl login`, then retry
 1. Install Python 3.9+, Mixxx, and (if validating audio) FFmpeg.
 2. Create the Python environment above and install `requirements.txt`.
 3. Install `tdl` if using Tidal search/download, then sign in with `tdl login`.
-4. Copy or mount your own music library and Mixxx database. The repository intentionally excludes these personal files.
-5. Update the fixed library/database/token paths in the scripts for that computer. Current paths point to `/home/poncije/Music/Tidal`, `/home/poncije/.mixxx/mixxxdb.sqlite`, and `/home/poncije/.tdl/token.json`.
+4. Transfer or mount your own audio library and playlist folders separately. Git intentionally excludes the audio, M3U/M3U8 playlists, Mixxx database, request archive, and generated reports. Keep the library folder structure intact so playlist paths continue to resolve.
+5. Set `PNCJ_TIDAL_ROOT` and `MIXXX_DB_PATH` if the defaults do not match that computer. Run `tdl login` locally; do not copy the token file between computers or users.
 6. Read `AGENTS.md`, `PLAYLIST-WORKFLOW.md`, and `dj-request-bridge/README.md` before running any workflow that downloads audio or changes playlists or the Mixxx database.
 
-The sync and import commands make timestamped backups of the Mixxx database before changing it. Sync also updates every `pncj-*` playlist/crate and can promote a staged request track into the permanent library, so use the project instructions when running it.
+The sync and import commands make timestamped backups of the Mixxx database before changing it. Sync updates every `pncj-*` playlist/crate and can promote a staged request track into the permanent library. `mixxx-crates/create-crates.py` is deprecated; use `python3 dj-request-bridge/requests.py sync`.

@@ -73,7 +73,7 @@ def main():
         print(f"Request staging archive: {helper.STORAGE}")
         print(f"Mixxx crate: {helper.CRATE} · playlist: {helper.PLAYLIST}\n")
         print('Move a request track into a pncj crate; sync verifies its permanent copy, then removes the request-folder copy.')
-        print('Manual sync: python3 requests.py sync\n')
+        print('Manual sync: python3 dj-request-bridge/requests.py sync\n')
 
         while True:
             artist = prompt('Artist: ')

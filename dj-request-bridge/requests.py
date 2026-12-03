@@ -20,11 +20,17 @@ from pathlib import Path
 from mutagen import File
 
 ROOT = Path(__file__).resolve().parent
-STORAGE = Path('/home/poncije/Music/Tidal/requests')
-TIDAL_ROOT = STORAGE.parent
+PROJECT_ROOT = ROOT.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from project_config import mixxx_database, tdl_executable, tdl_token_file, tidal_root
+
+TIDAL_ROOT = tidal_root()
+STORAGE = TIDAL_ROOT / 'requests'
 QUEUE = STORAGE / 'requests.json'
 PROMOTIONS = ROOT / 'pending-promotions.json'
-MIXxx_DB = Path('/home/poncije/.mixxx/mixxxdb.sqlite')
+MIXxx_DB = mixxx_database()
 CRATE = 'requests'
 PLAYLIST = STORAGE / 'requests.m3u8'
 SUPPORTED = {'.flac', '.mp3', '.m4a', '.ogg', '.opus', '.wav', '.aiff', '.aif'}
@@ -470,7 +476,7 @@ def command_new_playlist(args):
         raise
     print(f'Created playlist folder: {folder}')
     print(f'Created playlist file: {playlist}')
-    print(f'Run `python3 requests.py sync` to create/update the Mixxx crate "{crate_name}".')
+    print(f'Run `python3 dj-request-bridge/requests.py sync` to create/update the Mixxx crate "{crate_name}".')
 
 
 def command_list(_args):
@@ -487,7 +493,7 @@ def command_list(_args):
 def command_search(args):
     items = load_queue()
     item = get_request(items, args.id)
-    token_path = Path('/home/poncije/.tdl/token.json')
+    token_path = tdl_token_file()
     if not token_path.is_file():
         raise SystemExit('Tidal login for tdl was not found. Sign in with tdl, then retry.')
     token = json.loads(token_path.read_text(encoding='utf-8'))
@@ -507,7 +513,7 @@ def command_search(args):
         if error.code == 401:
             raise SystemExit(
                 f'Tidal rejected the saved login (HTTP 401). The request is still queued. '
-                f'Refresh it with `tdl login`, then retry with: python3 requests.py search {item["id"]}'
+                f'Refresh it with `tdl login`, then retry with: python3 dj-request-bridge/requests.py search {item["id"]}'
             )
         raise SystemExit(f'Tidal catalog search failed (HTTP {error.code}): {error.reason}. Retry the search.')
     except Exception as error:
@@ -536,7 +542,7 @@ def command_search(args):
         duration = f"{track['duration'] or '?'} sec"
         print(f"  {color(f'{number:2}.', 'green', 'bold')} {color(artists or 'Unknown artist', 'cyan', 'bold')} — {color(track['title'], 'white', 'bold')}{color(version, 'yellow')}")
         print(f"      {color(track['album'] or 'Single', 'dim')}  ·  {color(duration, 'yellow')}  ·  ID {track['id']}")
-    print(f"Choose the exact recording, then: python3 requests.py download {item['id']} TRACK_ID")
+    print(f"Choose the exact recording, then: python3 dj-request-bridge/requests.py download {item['id']} TRACK_ID")
 
 
 def command_download(args):
@@ -546,7 +552,7 @@ def command_download(args):
     selected = next((track for track in candidates if str(track['id']) == str(args.track_id)), None)
     if selected is None:
         raise SystemExit(f'Track ID {args.track_id} is not in this request’s search results. Run search {args.id} first.')
-    executable = shutil.which('tdl') or '/home/poncije/.local/bin/tdl'
+    executable = tdl_executable()
     if not Path(executable).is_file():
         raise SystemExit('tdl was not found. Install or log in to tdl, then retry.')
     result = subprocess.run(

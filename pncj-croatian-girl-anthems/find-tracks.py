@@ -1,8 +1,15 @@
 import concurrent.futures
 import json
+import sys
 import urllib.parse
 import urllib.request
 from pathlib import Path
+
+base = Path(__file__).resolve().parent
+project_root = base.parent
+if str(project_root) not in sys.path:
+  sys.path.insert(0, str(project_root))
+from project_config import tdl_token_file
 
 songs = [
   ('Tajči', 'Hajde da ludujemo'),
@@ -28,8 +35,7 @@ songs = [
   ('Danijela', 'Neka mi ne svane'),
   ('Divas', 'Da ili ne'),
 ]
-base = Path(__file__).parent
-token = json.loads(Path('/home/poncije/.tdl/token.json').read_text())
+token = json.loads(tdl_token_file().read_text())
 
 def find(song):
   artist, title = song

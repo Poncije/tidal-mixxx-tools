@@ -1,9 +1,15 @@
 import json
+import sys
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
-base = Path(__file__).parent
+base = Path(__file__).resolve().parent
+project_root = base.parent
+if str(project_root) not in sys.path:
+  sys.path.insert(0, str(project_root))
+from project_config import tdl_token_file
+
 songs = [
   ('Michael Jackson', 'Rock with You'),
   ('Prince', 'Kiss'),
@@ -25,7 +31,7 @@ songs = [
   ('Daft Punk', 'Get Lucky'),
   ('Dua Lipa', 'Levitating'),
 ]
-token = json.loads(Path('/home/poncije/.tdl/token.json').read_text())
+token = json.loads(tdl_token_file().read_text())
 results = []
 for artist, title in songs:
   url = 'https://api.tidal.com/v1/search/tracks?' + urllib.parse.urlencode({

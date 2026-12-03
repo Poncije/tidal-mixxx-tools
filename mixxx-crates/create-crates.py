@@ -1,3 +1,9 @@
+"""DEPRECATED legacy bulk importer; use dj-request-bridge/requests.py sync instead.
+
+This script writes directly to the Mixxx database and is retained for historical
+recovery only. Do not use it for routine playlist or crate updates.
+"""
+
 import csv
 import datetime
 import json
@@ -5,12 +11,21 @@ import re
 import sqlite3
 import unicodedata
 from pathlib import Path
+import sys
 
 from mutagen import File
 
-ROOT = Path('/home/poncije/Music/Tidal')
+print('DEPRECATED: use dj-request-bridge/requests.py sync for playlist and crate updates.')
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from project_config import mixxx_database, tidal_root
+
+ROOT = tidal_root()
 OUT = Path(__file__).parent
-DB = Path('/home/poncije/.mixxx/mixxxdb.sqlite')
+DB = mixxx_database()
 
 
 def normalize(value):

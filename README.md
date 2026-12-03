@@ -7,7 +7,7 @@ This repository is for **tooling and documentation**. It is not a backup or dist
 ## Components
 
 - `dj-request-bridge/` — interactive DJ request desk and CLI for recording requests, searching the Tidal catalog through the existing `tdl` login, downloading a selected track, and importing authorized local audio into Mixxx. See its [README](dj-request-bridge/README.md).
-- `mixxx-crates/` — script for importing tracks from local `pncj-*` playlists into Mixxx crates.
+- `mixxx-crates/create-crates.py` — **deprecated legacy bulk importer**, retained for historical recovery only. Do not use for routine updates; use `python3 dj-request-bridge/requests.py sync` instead.
 - `pncj-*/` — playlist-building, track-finding, and validation scripts for selected local sets. Personal playlist data and generated outputs are not tracked.
 - `AGENTS.md` — instructions and safety boundaries for Codex working in this folder.
 - `PLAYLIST-WORKFLOW.md` — plain-language steps for creating playlists and syncing them with Mixxx crates.
@@ -15,15 +15,17 @@ This repository is for **tooling and documentation**. It is not a backup or dist
 - `POPULAR-MUSIC-HISTORY.md` — decade-by-decade popular music overview for historical context and playlist research.
 - `CROATIAN-MUSIC-MARKET.md` — evidence framework and research notes for Croatian and former-Yugoslav repertoire.
 - `.codex/agents/` — project specialists for Tidal/Mixxx, music history, Croatian music research, and Git publishing.
+- `codex-project.json` — machine-readable project summary and setup contract for Codex.
+- `project_config.py` — shared machine-local paths, configurable with environment variables.
 
 ## Requirements
 
-- Python 3
-- Mixxx with its local database at `~/.mixxx/mixxxdb.sqlite`
+- Python 3.9 or newer
+- Mixxx with its local database (Linux default: `~/.mixxx/mixxxdb.sqlite`)
 - `mutagen` Python package for audio metadata handling
 - `tdl` configured and signed in for Tidal catalog search and downloads
 
-The current scripts include machine-specific paths rooted at `/home/poncije/Music/Tidal`. Review those paths before using this project on another machine.
+By default, the scripts use `~/Music/Tidal` for the library and `~/.mixxx/mixxxdb.sqlite` for Mixxx on Linux. Set `PNCJ_TIDAL_ROOT` and `MIXXX_DB_PATH` to use different locations. See [fresh setup](DEPENDENCIES.md).
 
 ## Request workflow
 

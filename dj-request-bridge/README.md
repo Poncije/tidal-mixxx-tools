@@ -7,19 +7,19 @@ The helper keeps a request queue and staging archive, searches Tidal for each gi
 Start the continuous request prompt in a terminal:
 
 ```sh
-python3 /home/poncije/Music/Tidal/dj-request-bridge/request-desk.py
+python3 dj-request-bridge/request-desk.py
 ```
 
 Enter an artist, a song, or both, choose the matching Tidal result by number, and the script imports the selected recording into the request archive and `requests` crate. Either field may be blank; at least one is required. It then returns to `READY FOR NEXT REQUEST`. Type `q` at the artist prompt to close the desk.
 
 ## Gig workflow
 
-Run these commands from this folder:
+Run these commands from the repository root:
 
 ```sh
-python3 requests.py add "Mark Morrison" "Return of the Mack"
-python3 requests.py search 1
-python3 requests.py download 1 305372
+python3 dj-request-bridge/requests.py add "Mark Morrison" "Return of the Mack"
+python3 dj-request-bridge/requests.py search 1
+python3 dj-request-bridge/requests.py download 1 305372
 ```
 
 `search` displays Tidal track IDs, versions, albums, and durations. Choose the matching recording, then pass its ID to `download`. The helper uses `tdl` and imports the selected file into `~/Music/Tidal/requests/Artist/Album/`.
@@ -27,10 +27,10 @@ python3 requests.py download 1 305372
 Other commands:
 
 ```sh
-python3 requests.py list
-python3 requests.py import 1 "/path/to/audio-file.flac"
-python3 requests.py new-playlist "pncj-signature-essentials"
-python3 requests.py sync
+python3 dj-request-bridge/requests.py list
+python3 dj-request-bridge/requests.py import 1 "/path/to/audio-file.flac"
+python3 dj-request-bridge/requests.py new-playlist "pncj-signature-essentials"
+python3 dj-request-bridge/requests.py sync
 ```
 
 `import` is available for an audio file you already have. Each import backs up the Mixxx database, adds or updates the `requests` crate, and rebuilds `~/Music/Tidal/requests/requests.m3u8`. The durable request history is `~/Music/Tidal/requests/requests.json`. Mixxx may need a restart to show crate changes made while it is open.
